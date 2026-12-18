@@ -1,0 +1,10 @@
+{
+  "mux_host": "192.168.1.10",
+  "mux_ports": [3245, 3248, 3249],
+  "telemetry_port": 3247,
+  "reserved": [3240, 3241, 3243, 3246, 3250],
+  "probe_timeout_ms": 900,
+  "usbipw": "C:\\Program Files\\USBIP-Client\\usbipw.exe",
+  "competing_task_name": "",
+  "notes": "Replace mux_host. Clients scan mux_ports via USB/IP DEVLIST. competing_task_name is optional; Ensure-MuxPort -Force may disable it."
+}

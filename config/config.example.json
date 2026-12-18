@@ -1,0 +1,15 @@
+{
+  "upstream_host": "127.0.0.1",
+  "upstream_port": 3240,
+  "listen_host": "0.0.0.0",
+  "listen_port": 3245,
+  "listen_ports": [3245, 3248, 3249],
+  "max_clients_per_device": 2,
+  "devices": [
+    { "busid": "1-6", "virtual_busid": "1-6" },
+    { "busid": "2-1", "virtual_busid": "2-1" },
+    { "busid": "2-2", "virtual_busid": "2-2" },
+    { "busid": "2-3", "virtual_busid": "2-3" }
+  ],
+  "notes": "Mux prefers 3245, falls back within listen_ports. Stock usbipd-win stays on :3240 as upstream only. Edit busids for your host."
+}

@@ -1,0 +1,22 @@
+[project]
+name = "usbip-multihost"
+version = "1.0.0"
+description = "OSS Multi-Host USB/IP mux — one physical attach, N clients (lab research)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "OSS Multi-Host contributors" }]
+
+# Runtime layout on Windows hosts is flat (Install-FromRepo copies modules next to mux.py).
+# For local tests: PYTHONPATH=src/usbip_multihost
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src/usbip_multihost"]

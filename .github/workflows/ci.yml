@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test deps
+        run: python -m pip install pytest
+        shell: pwsh
+      - name: Compile
+        run: python -m py_compile (Get-ChildItem -Recurse src\usbip_multihost\*.py).FullName
+        shell: pwsh
+      - name: Import check
+        run: |
+          $env:PYTHONPATH = "src/usbip_multihost"
+          python -c "import usbip_proto, server, upstream, telemetry_hub; print('ok')"
+        shell: pwsh
+      - name: Unit tests
+        run: |
+          $env:PYTHONPATH = "src/usbip_multihost"
+          python -m pytest -q
+        shell: pwsh

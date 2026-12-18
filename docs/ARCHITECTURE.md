@@ -1,0 +1,1 @@
+> Moved to [ARCHITECTURE_EN.md](ARCHITECTURE_EN.md) · [Русский](ARCHITECTURE_RU.md)
