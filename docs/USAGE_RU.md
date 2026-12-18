@@ -2,7 +2,7 @@
 
 🌐 **Язык:** [English](USAGE_EN.md) | **Русский**
 
-**v1.0.0** · Companion: [OSS Multi-Host Client](https://github.com/yuristep/OSS-MultiHost-Client)
+**v1.1.0** · Companion: [OSS Multi-Host Client](https://github.com/yuristep/OSS-MultiHost-Client)
 
 ---
 
@@ -30,19 +30,21 @@
 
 ## Предварительные требования
 
-| Компонент | Заметки |
-|-----------|---------|
-| Windows 10/11 x64 | Elevated PowerShell для установки / bind |
-| usbipd-win | [Releases](https://github.com/dorssel/usbipd-win/releases); служба на **3240** |
-| Python 3.10+ | Или embed runtime в каталоге `python\` |
-| Firewall | Разрешить **3245/3248/3249** (и **3247**) только с доверенных клиентов |
+| Компонент | Где взять | Как установить / настроить |
+|-----------|-----------|----------------------------|
+| Windows 10/11 x64 | — | Elevated PowerShell для установки / bind |
+| usbipd-win | Пин **5.3.0** в `vendor\` (GPL-3.0) или [Releases](https://github.com/dorssel/usbipd-win/releases) / `winget install usbipd` | `Install-FromRepo.ps1` → `Install-UsbipdWin.ps1` (если нет `-SkipVendorDeps`); служба на **3240**; `usbipd list` |
+| Python 3.10+ | [python.org](https://www.python.org/downloads/windows/), `winget install Python.Python.3.12` или embed → каталог `python\` | В PATH или рядом с mux; только stdlib (см. [`portable/README.md`](../portable/README.md)) |
+| Firewall | — | Разрешить **3245/3248/3249** (и **3247**) только с доверенных клиентов |
+
+Клиентский `usbipw` + VHCI: см. [Client USAGE](https://github.com/yuristep/OSS-MultiHost-Client/blob/main/docs/USAGE_RU.md) (не входит в Server).
 
 ---
 
 ## Установка
 
 ```powershell
-# Из корня пакета (от администратора)
+# Из корня пакета (от администратора) — после установки usbipd-win + Python
 .\installer\Install-FromRepo.ps1
 ```
 

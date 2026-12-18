@@ -1,0 +1,18 @@
+{
+  "package": "OSS-MultiHost-Server",
+  "notes": "Pinned USB host dependency for lab release bundles. Binaries are GPL-3.0 (usbipd-win); keep LICENSE notices and source URL. Do not commit *.msi to git — use Fetch-Vendor.ps1 then Publish-Release.ps1 -IncludeVendor.",
+  "components": [
+    {
+      "id": "usbipd-win",
+      "version": "5.3.0",
+      "license": "GPL-3.0-only",
+      "homepage": "https://github.com/dorssel/usbipd-win",
+      "source": "https://github.com/dorssel/usbipd-win",
+      "file": "usbipd-win_5.3.0_x64.msi",
+      "url": "https://github.com/dorssel/usbipd-win/releases/download/v5.3.0/usbipd-win_5.3.0_x64.msi",
+      "sha256": "1C984914AEC944DE19B64EFF232421439629699F8138E3DDC29301175BC6D938",
+      "arch": "x64",
+      "install": "msi"
+    }
+  ]
+}

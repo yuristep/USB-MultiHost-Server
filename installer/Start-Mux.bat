@@ -7,8 +7,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%INSTALL%\Bind-FromConf
 timeout /t 3 /nobreak >nul
 set PYTHONPATH=%INSTALL%
 cd /d %INSTALL%
+rem No -v in lab/prod: SUBMIT is DEBUG; INFO keeps IMPORT/connect only (latency).
 if exist "%INSTALL%\python\python.exe" (
-  "%INSTALL%\python\python.exe" -u -B mux.py --config config.json -v >> mux_run.log 2>&1
+  "%INSTALL%\python\python.exe" -u -B mux.py --config config.json >> mux_run.log 2>&1
 ) else (
-  python.exe -u -B mux.py --config config.json -v >> mux_run.log 2>&1
+  python.exe -u -B mux.py --config config.json >> mux_run.log 2>&1
 )

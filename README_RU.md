@@ -2,7 +2,7 @@
 
 🌐 **Язык:** [English](README.md) | **Русский**
 
-**v1.0.0** | Companion: [OSS Multi-Host Client](https://github.com/yuristep/OSS-MultiHost-Client) | Upstream: [usbipd-win](https://github.com/dorssel/usbipd-win) | [📖 Руководство](docs/USAGE_RU.md)
+**v1.1.0** | Companion: [OSS Multi-Host Client](https://github.com/yuristep/OSS-MultiHost-Client) | Upstream: [usbipd-win](https://github.com/dorssel/usbipd-win) | [📖 Руководство](docs/USAGE_RU.md)
 
 > **USB/IP fan-out mux** для **usb-device-farm**: один физический attach через `usbipd-win`, затем fan-out URB на **N** клиентов USB/IP на фронтенд TCP-порту.
 
@@ -86,20 +86,26 @@ OSS Multi-Host — **USB/IP fan-out mux** для небольшой **usb-device
 
 ## 📦 Установка
 
+### Внешние бинарники
+
+| Нужно | Где взять | Как установить |
+| :--- | :--- | :--- |
+| **usbipd-win** (`usbipd.exe`, **:3240**) | Пин **5.3.0** в `vendor\` (GPL-3.0) после `vendor\Fetch-Vendor.ps1`, либо [Releases](https://github.com/dorssel/usbipd-win/releases) / `winget install usbipd` | `Install-FromRepo.ps1` вызывает `Install-UsbipdWin.ps1` (тихий MSI), если нет `-SkipVendorDeps`. См. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). |
+| **Python 3.10+** | [python.org](https://www.python.org/downloads/windows/) · `winget install Python.Python.3.12` · или embed в `python\` | PATH или embed ([`portable/README.md`](portable/README.md)). Только stdlib. |
+
+На потребителях — [Client](https://github.com/yuristep/OSS-MultiHost-Client) (бандл **usbip-win2** / `usbip.exe`), не usbipd-win.
+
 ### Вариант 1: из дерева репозитория
 
-1. Установите [usbipd-win](https://github.com/dorssel/usbipd-win/releases).
-2. Распакуйте или клонируйте пакет.
-3. От администратора: `installer\Install-FromRepo.ps1` (по умолчанию `C:\ProgramData\OSS-MultiHost-Server\`).
-4. Скопируйте `config\*.example.json` → `config.json` / `ports.json`, укажите **busid** / IP (без серийников в git).
+1. Нужен **Python**; для offline usbipd: `.\vendor\Fetch-Vendor.ps1`.
+2. От администратора: `installer\Install-FromRepo.ps1` → `C:\ProgramData\OSS-MultiHost-Server\` (ставит usbipd-win из `vendor\`).
+3. Правьте `config.json` / `ports.json` (**busid** / IP; без серийников в git).
 
 ### Вариант 2: release ZIP
 
-1. Скачайте `OSS-MultiHost-Server_vX.Y.Z.zip` (или соберите `scripts\Publish-Release.ps1`).
-2. Проверьте `SHA256SUMS.txt`.
-3. Распакуйте и запустите установщик от администратора.
-
-См. также [`portable/README.md`](portable/README.md).
+1. Мейнтейнер: `.\vendor\Fetch-Vendor.ps1`, затем `.\scripts\Publish-Release.ps1` (включает MSI).
+2. Скачайте ZIP, проверьте `SHA256SUMS.txt`.
+3. Распакуйте; от администратора `installer\Install-FromRepo.ps1` (Python отдельно).
 
 ---
 
@@ -118,12 +124,11 @@ cd C:\ProgramData\OSS-MultiHost-Client
 
 ---
 
-## 🆕 Что нового в v1.0.0
+## 🆕 Что нового в v1.1.0
 
-- USB/IP multi-client mux (lab research)
-- Динамический пул портов и `Ensure-MuxPort`
-- Опциональные telemetry hub и watchdog
-- Обезличенная документация EN/RU
+- Бандл **usbipd-win 5.3.0** в `vendor\` + тихая установка из `Install-FromRepo.ps1`
+- Сериализация EP0 для multi-client HID; пример пары busid
+- Third-party notices (GPL-3.0)
 
 См. [CHANGELOG.md](CHANGELOG.md).
 
@@ -154,8 +159,8 @@ cd C:\ProgramData\OSS-MultiHost-Client
 
 - Windows 10/11 x64
 - Права администратора для bind / задач / firewall
-- [usbipd-win](https://github.com/dorssel/usbipd-win) на TCP **3240**
-- Python 3.10+ или embed runtime в `python\`
+- [usbipd-win](https://github.com/dorssel/usbipd-win) на TCP **3240** (см. таблицу выше)
+- Python 3.10+ или embed runtime в `python\` (см. таблицу выше)
 
 ---
 

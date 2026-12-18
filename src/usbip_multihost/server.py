@@ -5,6 +5,7 @@ import logging
 import socket
 import struct
 import threading
+import time
 from typing import Dict, List, Optional, Tuple
 
 from upstream import UpstreamDevice
@@ -130,7 +131,8 @@ class MuxServer:
                         conn.sendall(pack_op_common(OP_REP_IMPORT, 1))  # ST_NA
                         continue
                     up = self.upstreams[phys]
-                    if not up.device or not up.alive:
+                    alive = bool(getattr(up, "alive", True))
+                    if not up.device or not alive:
                         try:
                             log.warning("upstream %s dead — reconnecting", phys)
                             up.close()
@@ -204,10 +206,12 @@ class ClientSession:
     def _on_submit(self, raw: bytes) -> None:
         req = unpack_cmd_submit(raw)
         client_seq = req["seqnum"]
-        # Control EP0: serialize (device state). Interrupt/bulk: async — Windows HID
-        # keeps interrupt IN pending; blocking the mux stalls enumeration and HID never
-        # reaches Status=OK.
+        # Control EP0: serialize end-to-end (issue + wait RET). Interleaved EP0 from
+        # two license clients corrupts HID feature/report exchanges and can miss
+        # short application search windows (~2–3s). Interrupt/bulk stay async so
+        # pending IN does not stall enumeration.
         control = req["ep"] == 0
+        done = threading.Event() if control else None
 
         def on_complete(ret: dict) -> None:
             with self._map_lock:
@@ -240,9 +244,12 @@ class ClientSession:
                 ret.get("status"),
                 ret.get("actual_length"),
             )
+            if done is not None:
+                done.set()
 
         def do_submit() -> int:
-            log.info(
+            # Hot path: avoid INFO I/O per URB (mux_run.log was multi-MB/hour).
+            log.debug(
                 "SUBMIT %s cli_seq=%s ep=%s dir=%s tlen=%s setup=%s npack=%s",
                 self.addr,
                 client_seq,
@@ -271,8 +278,36 @@ class ClientSession:
             return up_seq
 
         if control:
+            assert done is not None
+            t0 = time.perf_counter()
             with self.upstream._control_lock:
                 do_submit()
+                # Wait for RET while holding lock so the peer cannot interleave EP0.
+                if not done.wait(timeout=2.0):
+                    log.warning(
+                        "EP0 timeout 2s %s cli_seq=%s setup=%s — releasing lock",
+                        self.addr,
+                        client_seq,
+                        req["setup"].hex(),
+                    )
+                else:
+                    rtt_ms = (time.perf_counter() - t0) * 1000.0
+                    # Surface slow license EP0 without logging every URB at INFO.
+                    if rtt_ms >= 25.0:
+                        log.info(
+                            "EP0 slow rtt=%.1fms %s cli_seq=%s setup=%s",
+                            rtt_ms,
+                            self.addr,
+                            client_seq,
+                            req["setup"].hex(),
+                        )
+                    else:
+                        log.debug(
+                            "EP0 rtt=%.1fms %s cli_seq=%s",
+                            rtt_ms,
+                            self.addr,
+                            client_seq,
+                        )
         else:
             do_submit()
 

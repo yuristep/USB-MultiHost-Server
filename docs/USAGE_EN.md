@@ -2,7 +2,7 @@
 
 🌐 **Language:** **English** | [Русский](USAGE_RU.md)
 
-**v1.0.0** · Companion client: [OSS Multi-Host Client](https://github.com/yuristep/OSS-MultiHost-Client)
+**v1.1.0** · Companion client: [OSS Multi-Host Client](https://github.com/yuristep/OSS-MultiHost-Client)
 
 ---
 
@@ -30,19 +30,21 @@ The Server package runs on the Windows machine that has the physical **USB HID**
 
 ## Prerequisites
 
-| Component | Notes |
-|-----------|--------|
-| Windows 10/11 x64 | Elevated PowerShell for install / bind |
-| usbipd-win | [Releases](https://github.com/dorssel/usbipd-win/releases); service listening on **3240** |
-| Python 3.10+ | Or embeddable runtime under deploy `python\` |
-| Firewall | Allow **3245/3248/3249** (and **3247** if used) from trusted clients only |
+| Component | Where to get | How to install / configure |
+|-----------|--------------|----------------------------|
+| Windows 10/11 x64 | — | Elevated PowerShell for install / bind |
+| usbipd-win | Bundled pin **5.3.0** in `vendor\` (GPL-3.0) or [Releases](https://github.com/dorssel/usbipd-win/releases) / `winget install usbipd` | `Install-FromRepo.ps1` → `Install-UsbipdWin.ps1` unless `-SkipVendorDeps`; service on **3240**; verify `usbipd list` |
+| Python 3.10+ | [python.org](https://www.python.org/downloads/windows/), `winget install Python.Python.3.12`, or embed zip → deploy `python\` | On PATH or next to mux; stdlib only (see [`portable/README.md`](../portable/README.md)) |
+| Firewall | — | Allow **3245/3248/3249** (and **3247** if used) from trusted clients only |
+
+Consumer `usbipw` + VHCI: see [Client USAGE](https://github.com/yuristep/OSS-MultiHost-Client/blob/main/docs/USAGE_EN.md) (not part of this Server package).
 
 ---
 
 ## Install
 
 ```powershell
-# From the package root (elevated)
+# From the package root (elevated) — after usbipd-win + Python are present
 .\installer\Install-FromRepo.ps1
 ```
 

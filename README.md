@@ -2,7 +2,7 @@
 
 🌐 **Language:** **English** | [Русский](README_RU.md)
 
-**v1.0.0** | Companion: [OSS Multi-Host Client](https://github.com/yuristep/OSS-MultiHost-Client) | Upstream device host: [usbipd-win](https://github.com/dorssel/usbipd-win) | [📖 User Manual](docs/USAGE_EN.md)
+**v1.1.0** | Companion: [OSS Multi-Host Client](https://github.com/yuristep/OSS-MultiHost-Client) | Upstream device host: [usbipd-win](https://github.com/dorssel/usbipd-win) | [📖 User Manual](docs/USAGE_EN.md)
 
 > **USB/IP fan-out mux** for a **usb-device-farm**: keep **one** physical attach through `usbipd-win`, then fan URB traffic to **N** downstream USB/IP clients on a front-end TCP port.
 
@@ -86,22 +86,26 @@ Details: [Architecture](docs/ARCHITECTURE_EN.md) · [Port pool](docs/PORT_POOL_E
 
 ## 📦 Installation
 
+### External binaries
+
+| Need | Where to get | How to install |
+| :--- | :--- | :--- |
+| **usbipd-win** (`usbipd.exe`, **:3240**) | **Bundled** pin **5.3.0** in `vendor\` (GPL-3.0) after `vendor\Fetch-Vendor.ps1`, or [Releases](https://github.com/dorssel/usbipd-win/releases) / `winget install usbipd` | `Install-FromRepo.ps1` runs `Install-UsbipdWin.ps1` (silent MSI) unless `-SkipVendorDeps`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). |
+| **Python 3.10+** | [python.org Windows](https://www.python.org/downloads/windows/) · `winget install Python.Python.3.12` · or embed under deploy `python\` | System PATH or embed (see [`portable/README.md`](portable/README.md)). Stdlib only. |
+
+Consumer hosts need a USB/IP **client** from [OSS Multi-Host Client](https://github.com/yuristep/OSS-MultiHost-Client) (bundles **usbip-win2** / `usbip.exe`) — not usbipd-win.
+
 ### Option 1: From repository tree
 
-1. Install [usbipd-win](https://github.com/dorssel/usbipd-win/releases).
-2. Clone or unpack this package.
-3. Run elevated `installer\Install-FromRepo.ps1` (default deploy root: `C:\ProgramData\OSS-MultiHost-Server\`).
-4. Copy `config\*.example.json` → `config.json` / `ports.json` and edit **busids** / host IP (no serials in git).
+1. Ensure **Python** is available; for offline usbipd: `.\vendor\Fetch-Vendor.ps1`.
+2. Elevated: `installer\Install-FromRepo.ps1` (default `C:\ProgramData\OSS-MultiHost-Server\`) — installs usbipd-win from `vendor\` when present.
+3. Edit `config.json` / `ports.json` (**busids** / host IP; no serials in git).
 
 ### Option 2: Release ZIP
 
-1. Download `OSS-MultiHost-Server_vX.Y.Z.zip` from Releases (or build with `scripts\Publish-Release.ps1`).
-2. Verify `SHA256SUMS.txt`.
-3. Extract and run the installer script as Administrator.
-
-### Portable note
-
-See [`portable/README.md`](portable/README.md) if you ship an embeddable Python runtime under `python\`.
+1. Maintainers: `.\vendor\Fetch-Vendor.ps1` then `.\scripts\Publish-Release.ps1` (includes MSI).
+2. Download `OSS-MultiHost-Server_vX.Y.Z.zip`, verify `SHA256SUMS.txt`.
+3. Extract; elevated `installer\Install-FromRepo.ps1` (Python still required separately).
 
 ---
 
@@ -120,12 +124,11 @@ Full walkthrough: [Lab setup](docs/LAB_SETUP_EN.md) · [User manual](docs/USAGE_
 
 ---
 
-## 🆕 What's new in v1.0.0
+## 🆕 What's new in v1.1.0
 
-- USB/IP multi-client mux (lab research package)
-- Dynamic listen port pool with `Ensure-MuxPort`
-- Optional telemetry hub and mux port watchdog
-- Anonymized EN/RU documentation (HID multi-host validation; no site serials)
+- Bundled **usbipd-win 5.3.0** vendor MSI + silent install from `Install-FromRepo.ps1`
+- EP0 serialize for multi-client HID stability; example shared busid pair
+- Third-party notices (GPL-3.0 aggregation)
 
 See [CHANGELOG.md](CHANGELOG.md).
 
@@ -156,8 +159,8 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 - Windows 10/11 x64
 - Administrator for bind / scheduled tasks / firewall
-- [usbipd-win](https://github.com/dorssel/usbipd-win) on TCP **3240**
-- Python 3.10+ (stdlib) or embeddable runtime under `python\`
+- [usbipd-win](https://github.com/dorssel/usbipd-win) on TCP **3240** (obtain/install as in the table above)
+- Python 3.10+ (stdlib) or embeddable runtime under `python\` (obtain/install as in the table above)
 
 ---
 

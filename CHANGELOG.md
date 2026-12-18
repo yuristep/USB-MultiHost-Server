@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.0] — 2026-12-18
+
+### Added
+
+- Vendor bundle for **usbipd-win 5.3.0** MSI (`vendor\Fetch-Vendor.ps1`, `Install-UsbipdWin.ps1`); auto-install from `Install-FromRepo.ps1`
+- `THIRD_PARTY_NOTICES.md` (GPL-3.0 mere aggregation)
+- Example config exports shared working pair `1-6` / `2-1`; `Bind-FromConfig` + quieter `Start-Mux.bat`
+
+### Changed
+
+- EP0 end-to-end serialize on mux hot path (lab HID multi-client stability)
+- Docs: where-to-get / how-to-install for usbipd-win and Python
+
 ## [1.0.0] — 2026-12-18
 
 ### Added
@@ -16,6 +29,7 @@
 
 ### Changed
 
+- Docs: explicit where-to-get / how-to-install for usbipd-win and Python (README, USAGE, portable)
 - Default install root: `C:\ProgramData\OSS-MultiHost-Server`
 - `Ensure-MuxPort` / `Clear-ForeignMuxPort`: kill foreign listeners only with `-Force`
 - Telemetry token check uses `hmac.compare_digest`

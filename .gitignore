@@ -5,6 +5,7 @@ __pycache__/
 venv/
 dist/
 build/
+.pytest_cache/
 *.log
 config.json
 ports.json
@@ -22,3 +23,7 @@ Thumbs.db
 *.exe
 !installer/*.ps1
 !installer/*.bat
+!vendor/*.ps1
+!vendor/*.json
+!vendor/*.md
+!vendor/LICENSES/**
